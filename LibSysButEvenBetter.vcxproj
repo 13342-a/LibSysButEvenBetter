@@ -135,6 +135,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="book.hpp" />
+    <ClInclude Include="bookManager.hpp" />
     <ClInclude Include="copy.hpp" />
     <ClInclude Include="edition.hpp" />
     <ClInclude Include="json.hpp" />
@@ -142,6 +143,7 @@
     <ClInclude Include="mysql_install.hpp" />
     <ClInclude Include="sqlite3.h" />
     <ClInclude Include="SQLiteManager.hpp" />
+    <ClInclude Include="SysManager.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="CMakeLists.txt" />

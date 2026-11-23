@@ -68,6 +68,12 @@
     <ClInclude Include="SQLiteManager.hpp">
       <Filter>Header Files\SQLManagers\sqlite</Filter>
     </ClInclude>
+    <ClInclude Include="bookManager.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SysManager.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="CMakeLists.txt">

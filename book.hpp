@@ -2,6 +2,7 @@
 
 #include <string>
 #include <array>
+#include <span>
 
 namespace Books
 {
@@ -12,5 +13,6 @@ namespace Books
 		std::string avail;
 	};
 
-	std::array<std::string, 4> btoarr(const Book& book);
+	static std::array<std::string, 4> btoarr(const Book& book);
+	static Book vatob(std::span<const std::string> in);
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <array>
 
 namespace Books
 {
@@ -10,4 +11,6 @@ namespace Books
 		std::string author;
 		std::string avail;
 	};
+
+	std::array<std::string, 4> btoarr(const Book& book);
 }

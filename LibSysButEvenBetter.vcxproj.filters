@@ -42,6 +42,9 @@
     <ClCompile Include="SQLinterface.hpp">
       <Filter>Header Files\SQLManagers</Filter>
     </ClCompile>
+    <ClCompile Include="book.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="json.hpp">

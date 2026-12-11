@@ -1,8 +1,10 @@
+#pragma once
+
 #include "SQLiteManager.hpp"
 #include "book.hpp"
 
 #include <string>
-#include <vector>
+#include <span>
 
 namespace Books
 {
@@ -11,20 +13,20 @@ namespace Books
 		Util::SQLiteManager connector;
 	public:
 		BookManager();
-		~BookManager();
+		~BookManager() = default;
 
 		inline void connect() { connector.connect(); }
 		inline void disconnect() { connector.disconnect(); }
-		inline std::string getErr() const { connector.getErr(); }
-		inline std::string getName() const { connector.getName(); }
+		inline std::string getErr() const { return connector.getErr(); }
+		inline std::string getName() const { return connector.getName(); }
 
-		bool addBook(const Book& newbook);
-		bool addBook(const std::vector<Book>& newbooks);
+		bool addBook(const Book& newbook) const;
+		bool addBook(std::span<const Book> newbooks) const;
 
-		bool updateBook(const Book& oldbook, const Book& newval);
+		bool updateBook(const Book& oldbook, const Book& newval) const;
 		
-		bool delBook(const Book& oldbook);
+		bool delBook(const Book& oldbook) const;
 
-		std::vector<Book> findBook(const Book& criterion);
+		std::vector<Book> findBook(const Book& criterion) const;
 	};
 }

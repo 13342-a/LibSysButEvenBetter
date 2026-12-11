@@ -31,7 +31,7 @@ namespace Util
 		//result of query, nullopt if fail
 		std::optional<QueryRes> query(const std::string& query) const override;
 
-		void connect() override;
+  		void connect() override;
 
 		void disconnect() override;
 

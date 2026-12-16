@@ -42,9 +42,6 @@
     <ClCompile Include="SQLinterface.hpp">
       <Filter>Header Files\SQLManagers</Filter>
     </ClCompile>
-    <ClCompile Include="book.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="bookManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

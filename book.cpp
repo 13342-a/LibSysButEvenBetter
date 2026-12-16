@@ -1,20 +1,13 @@
 #include "book.hpp"
 
-#include <array>
+#include <vector>
 #include <string>
-#include <span>
 
-using namespace Books;
-
-std::array<std::string, 4> btoarr(const Book& book) {
-	return std::array<std::string, 4>{book.id, book.title, book.author, book.avail};
+static std::vector<std::string> Books::btov(const Book& book) {
+	return {book.id, book.title, book.author, book.avail};
 }
 
-Book vatob(std::span<const std::string, 4> in) {
-	Book retval;
-	retval.id = in[0];
-	retval.title = in[1];
-	retval.author = in[2];
-	retval.avail = in[3];
+static Books::Book Books::vtob(const std::vector<std::string>& in) {
+	Books::Book retval{ in[0], in[1], in[2], in[3] };
 	return retval;
 }

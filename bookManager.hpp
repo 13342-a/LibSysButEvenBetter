@@ -5,6 +5,7 @@
 
 #include <string>
 #include <span>
+#include <optional>
 
 namespace Books
 {
@@ -27,6 +28,10 @@ namespace Books
 		
 		bool delBook(const Book& oldbook) const;
 
-		std::vector<Book> findBook(const Book& criterion) const;
+		//improvise the below into 1 very long SQL statement 16/12
+		std::optional<std::vector<Book>> findId(const std::string& id) const;
+		std::optional<std::vector<Book>> findTitle(const std::string& title) const;
+		std::optional<std::vector<Book>> findAuthor(const std::string& author) const;
+		std::optional<std::vector<Book>> findAvail(const std::string& avail) const;
 	};
 }

@@ -1,8 +1,7 @@
 #pragma once
 
 #include <string>
-#include <array>
-#include <span>
+#include <vector>
 
 namespace Books
 {
@@ -13,6 +12,10 @@ namespace Books
 		std::string avail;
 	};
 
-	static std::array<std::string, 4> btoarr(const Book& book);
-	static Book vatob(std::span<const std::string> in);
+	static std::vector<std::string> btov(const Book& book) {
+		return { book.id, book.title, book.author, book.avail };
+	}
+	static Book vtob(const std::vector<std::string>& in) {
+		return Book { in[0], in[1], in[2], in[3] };
+	}
 }

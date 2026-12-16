@@ -127,7 +127,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="book.cpp" />
     <ClCompile Include="bookManager.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MySQLManager.cpp" />

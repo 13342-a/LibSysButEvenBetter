@@ -47,14 +47,69 @@ bool BookManager::addBook(std::span<const Book> newbooks) const {
 }
 
 bool BookManager::updateBook(const Book& oldbook, const Book& newval) const {
-	return false;
+	std::string updatebk =
+		"UPDATE BOOKS SET id = '" + newval.id + "', title = '" + newval.title +
+		"', author = '" + newval.author + "', avail = '" + newval.avail +
+		"' WHERE id = '" + oldbook.id + "';";
+	auto qres = connector.query(updatebk);
+	return qres.has_value();
 }
 
 bool BookManager::delBook(const Book& oldbook) const {
-	return false;
+	std::string delbk =
+		"DELETE FROM BOOKS WHERE id = '" + oldbook.id + "';";
+	auto qres = connector.query(delbk);
+	return qres.has_value();
 }
 
-std::vector<Book> BookManager::findBook(const Book& criterion) const {
-	Book dummy;
-	return { dummy };
+std::optional<std::vector<Book>> BookManager::findId(const std::string& id) const {
+	std::string findbk =
+		"SELECT FROM BOOKS WHERE id = '" + id + "';";
+	auto qres = connector.query(findbk);
+	if (!qres.has_value()) return std::nullopt;
+	std::vector<Book> retval;
+	const auto& vval = qres.value();
+	for (auto i : vval) {
+		retval.push_back(vtob(i));
+	}
+	return retval;
+}
+
+std::optional<std::vector<Book>> BookManager::findTitle(const std::string& title) const {
+	std::string findbk =
+		"SELECT FROM BOOKS WHERE title LIKE '" + title + "';";
+	auto qres = connector.query(findbk);
+	if (!qres.has_value()) return std::nullopt;
+	std::vector<Book> retval;
+	const auto& vval = qres.value();
+	for (const auto& i : vval) {
+		retval.push_back(vtob(i));
+	}
+	return retval;
+}
+
+std::optional<std::vector<Book>> BookManager::findAuthor(const std::string& author) const {
+	std::string findbk =
+		"SELECT FROM BOOKS WHERE author LIKE '" + author + "';";
+	auto qres = connector.query(findbk);
+	if (!qres.has_value()) return std::nullopt;
+	std::vector<Book> retval;
+	const auto& vval = qres.value();
+	for (const auto& i : vval) {
+		retval.push_back(vtob(i));
+	}
+	return retval;
+}
+
+std::optional<std::vector<Book>> BookManager::findAvail(const std::string& avail) const {
+	std::string findbk =
+		"SELECT FROM BOOKS WHERE avail = '" + avail + "';";
+	auto qres = connector.query(findbk);
+	if (!qres.has_value()) return std::nullopt;
+	std::vector<Book> retval;
+	const auto& vval = qres.value();
+	for (const auto& i : vval) {
+		retval.push_back(vtob(i));
+	}
+	return retval;
 }

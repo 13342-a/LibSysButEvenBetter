@@ -128,17 +128,20 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="bookManager.cpp" />
+    <ClCompile Include="IOManager.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MySQLManager.cpp" />
     <ClCompile Include="SQLinterface.hpp" />
     <ClCompile Include="sqlite3.c" />
     <ClCompile Include="SQLiteManager.cpp" />
+    <ClCompile Include="SysManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="book.hpp" />
     <ClInclude Include="bookManager.hpp" />
     <ClInclude Include="copy.hpp" />
     <ClInclude Include="edition.hpp" />
+    <ClInclude Include="IOManager.hpp" />
     <ClInclude Include="json.hpp" />
     <ClInclude Include="MySQLManager.hpp" />
     <ClInclude Include="mysql_install.hpp" />

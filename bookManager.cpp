@@ -89,7 +89,27 @@ bool BookManager::updateBook(const Book& criterion, const Book& newval) const {
 }
 
 bool BookManager::delBook(const Book& criterion) const {
-	
+	std::string delbk = "DELETE FROM BOOKS WHERE ";
+	bool chain = false;
+	if (criterion.bookid != "") {
+		delbk += "bookid = '" + criterion.bookid + "' ";
+		chain = true;
+	}
+	if (criterion.title != "") {
+		delbk += (chain ? searchconj : std::string("")) + "title = '" + criterion.title + "' ";
+		chain = true;
+	}
+	if (criterion.author != "") {
+		delbk += (chain ? searchconj : std::string("")) + "author = '" + criterion.author + "' ";
+		chain = true;
+	}
+	if (criterion.avail != "") {
+		delbk += (chain ? searchconj : std::string("")) + "avail = '" + criterion.avail + "' ";
+	}
+	delbk += ";";
+
+	auto qres = connector.query(delbk);
+	return qres.has_value();
 }
 
 std::optional<std::vector<Book>> BookManager::findId(const std::string& id) const {

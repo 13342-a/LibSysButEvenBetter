@@ -8,5 +8,6 @@ namespace Books
 		std::string editionid;
 		std::string isbn;
 		std::string publisher;
+		std::string bookid;
 	};
 }

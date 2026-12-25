@@ -9,6 +9,6 @@ namespace Books
 		std::string location;
 		std::string origin;
 		std::string time;
-		std::string bookid;
+		std::string editionid;
 	};
 }

@@ -16,7 +16,7 @@ using QueryRes = std::vector<Entry>;
 BookManager::BookManager() : connector("booklib.db") {
 	std::string createtbl =
 		"CREATE TABLE IF NOT EXISTS BOOKS ("
-		"id CHAR(13) PRIMARY KEY,"
+		"bookid CHAR(13) PRIMARY KEY,"
 		"title CHAR(256) NOT NULL,"
 		"author CHAR(256) NOT NULL,"
 		"avail CHAR(1) NOT NULL"
@@ -29,16 +29,16 @@ BookManager::BookManager() : connector("booklib.db") {
 
 bool BookManager::addBook(const Book& newbook) const {
 	std::string addbk = 
-		"INSERT INTO BOOKS (id, title, author, avail) VALUES ('" + 
-		newbook.id + "', '" + newbook.title + "', '" + newbook.author + "', '" + newbook.avail + "');";
+		"INSERT INTO BOOKS (bookid, title, author, avail) VALUES ('" + 
+		newbook.bookid + "', '" + newbook.title + "', '" + newbook.author + "', '" + newbook.avail + "');";
 	auto qres = connector.query(addbk);
 	return qres.has_value();
 }
 
 bool BookManager::addBook(std::span<const Book> newbooks) const {
-	std::string addbk = "INSERT INTO BOOKS (id, title, author, avail) VALUES ";
+	std::string addbk = "INSERT INTO BOOKS (bookid, title, author, avail) VALUES ";
 	for (int i = 0; i < newbooks.size(); ++i) {
-		addbk += "('" + newbooks[i].id + "', '" + newbooks[i].title + "', '" + 
+		addbk += "('" + newbooks[i].bookid + "', '" + newbooks[i].title + "', '" + 
 			newbooks[i].author + "', '" + newbooks[i].avail + "')" +
 			(i < newbooks.size() -1 ? ", " : ";");
 	}
@@ -46,20 +46,50 @@ bool BookManager::addBook(std::span<const Book> newbooks) const {
 	return qres.has_value();
 }
 
-bool BookManager::updateBook(const Book& oldbook, const Book& newval) const {
-	std::string updatebk =
-		"UPDATE BOOKS SET id = '" + newval.id + "', title = '" + newval.title +
-		"', author = '" + newval.author + "', avail = '" + newval.avail +
-		"' WHERE id = '" + oldbook.id + "';";
+bool BookManager::updateBook(const Book& criterion, const Book& newval) const {
+	std::string updatebk = "UPDATE BOOKS SET ";
+	bool chain = false;
+	if (newval.bookid != "") {
+		updatebk += "bookid = '" + newval.bookid + "'";
+		chain = true;
+	}
+	if (newval.title != "") {
+		updatebk += std::string(chain ? ", " : "") + "title = '" + newval.title + "'";
+		chain = true;
+	}
+	if (newval.author != "") {
+		updatebk += std::string(chain ? ", " : "") + "author = '" + newval.author + "'";
+		chain = true;
+	}
+	if (newval.avail != "") {
+		updatebk += std::string(chain ? ", " : "") + "avail = '" + newval.avail + "'";
+	}
+	chain = false;
+
+	updatebk += " WHERE ";
+	if (criterion.bookid != "") {
+		updatebk += "bookid = '" + criterion.bookid + "' ";
+		chain = true;
+	}
+	if (criterion.title != "") {
+		updatebk += (chain ? searchconj : std::string("")) + "title = '" + criterion.title + "' ";
+		chain = true;
+	}
+	if (criterion.author != "") {
+		updatebk += (chain ? searchconj : std::string("")) + "author = '" + criterion.author + "' ";
+		chain = true;
+	}
+	if (criterion.avail != "") {
+		updatebk += (chain ? searchconj : std::string("")) + "avail = '" + criterion.avail + "' ";
+	}
+	updatebk += ";";
+
 	auto qres = connector.query(updatebk);
 	return qres.has_value();
 }
 
-bool BookManager::delBook(const Book& oldbook) const {
-	std::string delbk =
-		"DELETE FROM BOOKS WHERE id = '" + oldbook.id + "';";
-	auto qres = connector.query(delbk);
-	return qres.has_value();
+bool BookManager::delBook(const Book& criterion) const {
+	
 }
 
 std::optional<std::vector<Book>> BookManager::findId(const std::string& id) const {

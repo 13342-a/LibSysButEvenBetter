@@ -112,48 +112,26 @@ bool BookManager::delBook(const Book& criterion) const {
 	return qres.has_value();
 }
 
-std::optional<std::vector<Book>> BookManager::findId(const std::string& id) const {
-	std::string findbk =
-		"SELECT FROM BOOKS WHERE id = '" + id + "';";
-	auto qres = connector.query(findbk);
-	if (!qres.has_value()) return std::nullopt;
-	std::vector<Book> retval;
-	const auto& vval = qres.value();
-	for (auto i : vval) {
-		retval.push_back(vtob(i));
+std::optional<std::vector<Book>> BookManager::findBook(const Book& criterion) const {
+	std::string findbk = "SELECT * FROM BOOKS WHERE ";
+	bool chain = false;
+	if (criterion.bookid != "") {
+		findbk += "bookid = '" + criterion.bookid + "' ";
+		chain = true;
 	}
-	return retval;
-}
-
-std::optional<std::vector<Book>> BookManager::findTitle(const std::string& title) const {
-	std::string findbk =
-		"SELECT FROM BOOKS WHERE title LIKE '" + title + "';";
-	auto qres = connector.query(findbk);
-	if (!qres.has_value()) return std::nullopt;
-	std::vector<Book> retval;
-	const auto& vval = qres.value();
-	for (const auto& i : vval) {
-		retval.push_back(vtob(i));
+	if (criterion.title != "") {
+		findbk += (chain ? searchconj : std::string("")) + "title = '" + criterion.title + "' ";
+		chain = true;
 	}
-	return retval;
-}
-
-std::optional<std::vector<Book>> BookManager::findAuthor(const std::string& author) const {
-	std::string findbk =
-		"SELECT FROM BOOKS WHERE author LIKE '" + author + "';";
-	auto qres = connector.query(findbk);
-	if (!qres.has_value()) return std::nullopt;
-	std::vector<Book> retval;
-	const auto& vval = qres.value();
-	for (const auto& i : vval) {
-		retval.push_back(vtob(i));
+	if (criterion.author != "") {
+		findbk += (chain ? searchconj : std::string("")) + "author = '" + criterion.author + "' ";
+		chain = true;
 	}
-	return retval;
-}
+	if (criterion.avail != "") {
+		findbk += (chain ? searchconj : std::string("")) + "avail = '" + criterion.avail + "' ";
+	}
+	findbk += ";";
 
-std::optional<std::vector<Book>> BookManager::findAvail(const std::string& avail) const {
-	std::string findbk =
-		"SELECT FROM BOOKS WHERE avail = '" + avail + "';";
 	auto qres = connector.query(findbk);
 	if (!qres.has_value()) return std::nullopt;
 	std::vector<Book> retval;
